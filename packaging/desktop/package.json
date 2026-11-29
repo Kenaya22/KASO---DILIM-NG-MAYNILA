@@ -1,0 +1,28 @@
+{
+  "name": "kaso-dilim-ng-maynila",
+  "productName": "Kaso Dilim ng Maynila",
+  "version": "1.0.0",
+  "description": "Filipino webtoon detective game by K & A Studios",
+  "author": "K & A Studios",
+  "main": "main.js",
+  "repository": "https://github.com/Kenaya22/KASO---DILIM-NG-MAYNILA",
+  "private": true,
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.kastudios.kaso",
+    "productName": "Kaso Dilim ng Maynila",
+    "directories": { "output": "out" },
+    "files": ["main.js", "www/**/*"],
+    "icon": "www/assets/icon-512.png",
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "kaso-dilim-ng-maynila-setup.exe" },
+    "portable": { "artifactName": "kaso-dilim-ng-maynila-portable.exe" },
+    "mac": { "target": "dmg", "category": "public.app-category.games" },
+    "dmg": { "artifactName": "kaso-dilim-ng-maynila.dmg" },
+    "linux": { "target": "AppImage", "category": "Game" },
+    "appImage": { "artifactName": "kaso-dilim-ng-maynila.AppImage" }
+  }
+}

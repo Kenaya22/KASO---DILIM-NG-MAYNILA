@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<title>I-download · Kaso: Dilim ng Maynila</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="I-download ang Kaso: Dilim ng Maynila — Filipino webtoon detective game ng K & A Studios. Android, Windows, Mac, Linux, o laruin sa browser.">
+<meta name="theme-color" content="#0e0c14">
+<meta property="og:title" content="Kaso: Dilim ng Maynila">
+<meta property="og:description" content="Filipino webtoon detective game. Siyam na kaso. Isang anino.">
+<meta property="og:image" content="assets/cover.jpg">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;700&family=Special+Elite&display=swap">
+<style>
+  :root { --bg: #0e0c14; --card: #1b1722; --line: #3a3346; --brass: #e1b866; --paper: #f6ecd2; --blood: #b3262e; --mute: #b8b0c4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--paper); font-family: 'Oswald', system-ui, sans-serif; }
+  a { color: inherit; }
+  .hero { position: relative; }
+  .art { position: relative; max-width: 1280px; margin: 0 auto; aspect-ratio: 1408 / 768; background: #000 url('assets/cover.jpg') center/cover no-repeat; }
+  .art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 0%, rgba(14,12,20,0) 30%); }
+  .hero .in { position: relative; z-index: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 8px 16px 16px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .studio { font-family: 'Special Elite', monospace; color: var(--brass); letter-spacing: 3px; font-size: 14px; }
+  .tag { font-family: 'Special Elite', monospace; color: #ddd; max-width: 560px; line-height: 1.5; margin: 10px 0 22px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 8px; font-family: 'Anton', Impact, sans-serif; font-size: 20px; letter-spacing: 1px; text-decoration: none; border: 3px solid #000; box-shadow: 4px 4px 0 #000; }
+  .btn.red { background: var(--blood); color: #fff; }
+  .btn.gold { background: var(--brass); color: #120f16; }
+  main { max-width: 1080px; margin: 0 auto; padding: 8px 16px 48px; }
+  h2 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 1px; margin: 34px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .dl { position: relative; display: flex; gap: 14px; align-items: center; padding: 16px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; text-decoration: none; }
+  .dl:hover, .dl:focus-visible { border-color: var(--brass); outline: none; }
+  .dl.rec { border-color: var(--brass); background: #2a2216; }
+  .dl .ic { font-size: 32px; width: 40px; text-align: center; }
+  .dl b { display: block; font-size: 20px; }
+  .dl small { color: var(--mute); font-size: 14px; }
+  .dl .rt { position: absolute; top: 8px; right: 10px; background: var(--brass); color: #120f16; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: .5px; }
+  .dl.hide { display: none; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .steps div { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 16px; color: #ddd; line-height: 1.55; font-family: 'Special Elite', monospace; font-size: 15px; }
+  .steps b { font-family: 'Oswald', sans-serif; color: var(--brass); display: block; font-size: 18px; margin-bottom: 4px; }
+  .feat { color: #ddd; line-height: 1.7; font-family: 'Special Elite', monospace; padding-left: 20px; }
+  .lang { position: absolute; top: 14px; right: 16px; z-index: 2; display: flex; gap: 6px; }
+  .lang button { background: #000a; color: var(--paper); border: 2px solid var(--line); border-radius: 6px; padding: 6px 10px; font: 700 13px 'Oswald', sans-serif; cursor: pointer; }
+  .lang button.on { background: var(--brass); color: #120f16; border-color: var(--brass); }
+  footer { text-align: center; color: var(--mute); font-size: 13px; padding: 24px 16px 40px; font-family: 'Special Elite', monospace; }
+  [data-en] { display: none; }
+  body.en [data-en] { display: revert; }
+  body.en [data-tl] { display: none; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="lang"><button id="l-tl" class="on">FILIPINO</button><button id="l-en">ENGLISH</button></div>
+  <div class="art" role="img" aria-label="Kaso: Dilim ng Maynila"></div>
+  <div class="in">
+    <h1 class="sr">Kaso: Dilim ng Maynila</h1>
+    <div class="studio">K &amp; A STUDIOS PRESENTS</div>
+    <p class="tag"><span data-tl>Isang Filipino webtoon detective game. Siyam na kaso sa Maynila. Isang anino na kailangang mahuli.</span><span data-en>A Filipino webtoon detective game. Nine cases across Manila. One shadow to catch.</span></p>
+    <div class="cta">
+      <a class="btn red" href="index.html">▶ <span data-tl>LARUIN SA BROWSER</span><span data-en>PLAY IN BROWSER</span></a>
+      <a class="btn gold" id="best" href="#downloads">⬇ <span data-tl>I-DOWNLOAD</span><span data-en>DOWNLOAD</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2 id="downloads"><span data-tl>I-DOWNLOAD</span><span data-en>DOWNLOAD</span> <small id="ver" style="font-size:16px;color:var(--mute)"></small></h2>
+  <div class="grid">
+    <a class="dl" data-os="android" data-k="apk"><span class="ic">🤖</span><span><b>Android</b><small>APK</small></span></a>
+    <a class="dl" data-os="win" data-k="win"><span class="ic">🪟</span><span><b>Windows</b><small>Installer (.exe)</small></span></a>
+    <a class="dl" data-k="winPortable"><span class="ic">🪟</span><span><b>Windows Portable</b><small data-tl>Walang install</small><small data-en>No install</small></span></a>
+    <a class="dl" data-os="mac" data-k="mac"><span class="ic">🍎</span><span><b>Mac</b><small>.dmg</small></span></a>
+    <a class="dl" data-os="linux" data-k="linux"><span class="ic">🐧</span><span><b>Linux</b><small>.AppImage</small></span></a>
+    <a class="dl" data-k="html"><span class="ic">📄</span><span><b>Offline HTML</b><small data-tl>Isang file, kahit anong browser</small><small data-en>One file, any browser</small></span></a>
+    <a class="dl" data-k="zip"><span class="ic">🗜️</span><span><b>Web ZIP</b><small data-tl>Para sa itch.io / sariling host</small><small data-en>For itch.io / self-hosting</small></span></a>
+    <a class="dl" data-os="ios" href="index.html"><span class="ic">📲</span><span><b>iPhone / iPad</b><small data-tl>Buksan → Share → Add to Home Screen</small><small data-en>Open → Share → Add to Home Screen</small></span></a>
+    <a class="dl" data-k="itch"><span class="ic">🎮</span><span><b>itch.io</b><small>itch.io</small></span></a>
+  </div>
+
+  <h2><span data-tl>PAANO I-INSTALL</span><span data-en>HOW TO INSTALL</span></h2>
+  <div class="steps">
+    <div><b>Android</b><span data-tl>I-download ang APK → buksan ito → kung itanong, payagan ang "Install unknown apps" para sa browser mo → Install.</span><span data-en>Download the APK → open it → if asked, allow "Install unknown apps" for your browser → Install.</span></div>
+    <div><b>Windows</b><span data-tl>Buksan ang setup .exe. Kung lumabas ang "Windows protected your PC", pindutin ang More info → Run anyway.</span><span data-en>Open the setup .exe. If "Windows protected your PC" appears, click More info → Run anyway.</span></div>
+    <div><b>Mac / Linux</b><span data-tl>Mac: buksan ang .dmg at i-drag sa Applications (right-click → Open sa unang bukas). Linux: chmod +x ang .AppImage at buksan.</span><span data-en>Mac: open the .dmg and drag to Applications (right-click → Open the first time). Linux: chmod +x the .AppImage and run it.</span></div>
+  </div>
+
+  <h2><span data-tl>SA LARO</span><span data-en>IN THE GAME</span></h2>
+  <ul class="feat">
+    <li data-tl>9 na kaso sa 3 kabanata + ang Huling Interogasyon laban kay Ang Anino</li><li data-en>9 cases across 3 chapters + the Final Interrogation against The Shadow</li>
+    <li data-tl>Komiks, paghahanap ng ebidensya, timeline at interogasyon — TUTOL!</li><li data-en>Comics, evidence hunting, timelines and interrogations — OBJECTION!</li>
+    <li data-tl>Filipino at English · gumagana offline · auto-save</li><li data-en>Filipino and English · works offline · auto-save</li>
+  </ul>
+</main>
+
+<footer>© 2026 K &amp; A Studios · <a href="https://github.com/Kenaya22/KASO---DILIM-NG-MAYNILA/releases/latest">GitHub Releases</a></footer>
+
+<script src="js/config.js"></script>
+<script>
+  (function () {
+    var D = window.DOWNLOADS || {};
+    var ua = navigator.userAgent;
+    var os = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : '';
+    var en = false;
+    try { en = (localStorage.getItem('kaso-lang') || (navigator.language || '').slice(0, 2)) === 'en'; } catch (e) { /* ignore */ }
+    function setLang(v) { en = v; document.body.classList.toggle('en', en); document.documentElement.lang = en ? 'en' : 'tl'; document.getElementById('l-tl').className = en ? '' : 'on'; document.getElementById('l-en').className = en ? 'on' : ''; tagRec(); try { localStorage.setItem('kaso-lang', en ? 'en' : 'tl'); } catch (e) { /* ignore */ } }
+    function tagRec() { var t = document.querySelector('.dl .rt'); if (t) t.textContent = en ? 'FOR YOUR DEVICE' : 'PARA SA DEVICE MO'; }
+    document.getElementById('l-tl').onclick = function () { setLang(false); };
+    document.getElementById('l-en').onclick = function () { setLang(true); };
+    if (window.GAME_VERSION) document.getElementById('ver').textContent = 'v' + window.GAME_VERSION;
+    document.querySelectorAll('.dl').forEach(function (a) {
+      var k = a.getAttribute('data-k');
+      if (k) { if (D[k]) a.href = D[k]; else a.classList.add('hide'); }
+      if (a.getAttribute('data-os') === os && !a.classList.contains('hide')) {
+        a.classList.add('rec');
+        var t = document.createElement('span'); t.className = 'rt'; a.appendChild(t);
+        a.parentNode.insertBefore(a, a.parentNode.firstChild);
+        document.getElementById('best').href = a.href;
+      }
+    });
+    setLang(en);
+  })();
+</script>
+</body>
+</html>

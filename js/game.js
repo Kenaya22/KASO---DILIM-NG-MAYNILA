@@ -10,6 +10,10 @@
   const L = (tl, en) => (EN ? en : tl);
   function setLang(l) { try { localStorage.setItem('kaso-lang', l); } catch (e) { /* ignore */ } location.reload(); }
   let SCALE = 1;
+  // Running inside the Android app (Capacitor) or the desktop app (Electron): no download/install buttons, no service worker.
+  const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || /Electron/i.test(navigator.userAgent);
+  const GAME_VERSION = window.GAME_VERSION || '1.0.0';
+  let installEvt = null;
   const LAYOUT = { on: false, sel: 0 };
   let cleanup = [];
 
@@ -153,10 +157,11 @@
       <div class="menu">
         ${has ? `<button class="btn primary pulse" id="go">${L('ITULOY ▶', 'CONTINUE ▶')}</button><button class="btn dark" id="new">${L('BAGONG LARO', 'NEW GAME')}</button>` : `<button class="btn primary pulse" id="go">${L('SIMULAN ▶', 'START ▶')}</button>`}
         <button class="btn dark" id="load">SAVE / LOAD</button>
+        ${IS_APP ? '' : `<button class="btn gold" id="dl">⬇ ${L('I-DOWNLOAD', 'DOWNLOAD')}</button>`}
         <button class="btn dark" id="fs" title="Fullscreen">⛶</button>
       </div>
       <div class="langsw"><button class="btn small ${EN ? 'dark' : 'gold'}" id="lang-tl">FILIPINO</button><button class="btn small ${EN ? 'gold' : 'dark'}" id="lang-en">ENGLISH</button></div>
-      <div class="ver">${L('Kabanata 1–3', 'Chapters 1–3')} · Landscape 16:9</div>
+      <div class="ver">${L('Kabanata 1–3', 'Chapters 1–3')} · v${GAME_VERSION} · © K &amp; A Studios</div>
     </div>`);
     tap($('#go', s), () => {
       SFX.rain(true); SFX.music('noir');
@@ -165,6 +170,7 @@
       desk();
     });
     tap($('#load', s), () => { SFX.click(); saveMenu(); });
+    const dl = $('#dl', s); if (dl) tap(dl, () => { SFX.click(); downloads(); });
     tap($('#lang-tl', s), () => { if (EN) setLang('tl'); });
     tap($('#lang-en', s), () => { if (!EN) setLang('en'); });
     const nw = $('#new', s);
@@ -318,9 +324,11 @@
       <label>Tutorial</label><button class="btn small dark" id="set-tut">${L('IPAKITA ULIT', 'SHOW AGAIN')}</button>
       <label>Save / Load</label><button class="btn small gold" id="set-save">${L('BUKSAN', 'OPEN')}</button>
       <label>${L('Progreso', 'Progress')}</label><button class="btn small primary" id="set-reset">${L('BURAHIN LAHAT', 'ERASE ALL')}</button>
+      ${IS_APP ? '' : `<label>Download</label><button class="btn small gold" id="set-dl">⬇ ${L('I-DOWNLOAD ANG LARO', 'DOWNLOAD THE GAME')}</button>`}
       <label>Developer</label><button class="btn small dark" id="set-dev">${DEV.on ? 'DEV PANEL 🛠' : 'DEVELOPER MODE 🔒'}</button>
     </div>`);
     tap($('#set-save', o), () => { o.remove(); saveMenu(); });
+    const sdl = $('#set-dl', o); if (sdl) tap(sdl, () => { o.remove(); downloads(); });
     tap($('#set-tl', o), () => { if (EN) setLang('tl'); });
     tap($('#set-en', o), () => { if (!EN) setLang('en'); });
     tap($('#set-dev', o), () => { o.remove(); if (DEV.on) devPanel(); else devLogin(); });
@@ -330,6 +338,40 @@
     $('#set-sfx', o).addEventListener('change', () => SFX.good());
     tap($('#set-tut', o), () => { save.tut = {}; persist(); toast(L('Lalabas ulit ang tutorial sa susunod na kaso.', 'The tutorial will show again in the next case.')); });
     tap($('#set-reset', o), () => confirmBox(L('Burahin ang lahat ng progreso, pera at medalya?', 'Erase all progress, money and medals?'), () => { save = DEF(); persist(); title(); }));
+  }
+
+  /* ---------------- DOWNLOAD (APK, PC, offline file, install app) ---------------- */
+  function downloads() {
+    const ua = navigator.userAgent;
+    const os = /Android/i.test(ua) ? 'android' : /iPhone|iPad|iPod/i.test(ua) ? 'ios' : /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : '';
+    const D = typeof DOWNLOADS === 'object' ? DOWNLOADS : {};
+    const rows = [
+      ['install', '📲', L('I-install bilang App', 'Install as App'), L('Mula sa browser, gumagana offline', 'From the browser, works offline'), ''],
+      ['android', '🤖', 'Android (APK)', L('I-download at buksan ang .apk', 'Download and open the .apk'), D.apk],
+      ['win', '🪟', 'Windows', 'Installer (.exe)', D.win],
+      ['', '🪟', 'Windows Portable', L('Walang install, buksan lang', 'No install, just open it'), D.winPortable],
+      ['mac', '🍎', 'Mac', '.dmg', D.mac],
+      ['linux', '🐧', 'Linux', '.AppImage', D.linux],
+      ['', '📄', L('Offline na HTML file', 'Offline HTML file'), L('Isang file, buksan sa kahit anong browser', 'One file, opens in any browser'), D.html],
+      ['', '🎮', 'itch.io', '', D.itch],
+    ].filter((r) => r[0] === 'install' || r[4]);
+    const isRec = (r) => r[0] && (r[0] === os || (os === 'ios' && r[0] === 'install'));
+    const o = modal(`⬇ ${L('I-DOWNLOAD ANG LARO', 'DOWNLOAD THE GAME')}`, `<div class="dl-list">${rows.map((r, i) => `<button class="dl-row ${isRec(r) ? 'rec' : ''}" data-i="${i}"><span class="dl-ic">${r[1]}</span><span class="dl-tx"><b>${esc(r[2])}</b>${r[3] ? `<small>${esc(r[3])}</small>` : ''}</span>${isRec(r) ? `<span class="dl-tag">${L('PARA SA DEVICE MO', 'FOR YOUR DEVICE')}</span>` : ''}</button>`).join('')}</div>
+      <p class="dl-note">v${GAME_VERSION} · ${L('Naka-save ang progreso sa bawat device. Gamitin ang SAVE / LOAD → save code para ilipat.', 'Progress is saved per device. Use SAVE / LOAD → save code to move it.')}${D.releases ? ` · <a href="${D.releases}" target="_blank" rel="noopener">${L('Lahat ng file', 'All files')}</a>` : ''}</p>`, 'dl-modal');
+    $$('.dl-row', o).forEach((b) => tap(b, () => {
+      const r = rows[+b.dataset.i];
+      if (r[0] === 'install') return installApp();
+      window.open(r[4], '_blank', 'noopener');
+      toast(L('Nagsisimula ang download…', 'Starting download…'));
+    }));
+  }
+  function installApp() {
+    if (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) { toast(L('Naka-install na ang laro.', 'The game is already installed.')); return; }
+    if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; }); return; }
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    modal(L('I-INSTALL ANG APP', 'INSTALL THE APP'), `<p class="dl-note" style="font-size:18px">${ios
+      ? L('Sa Safari: pindutin ang <b>Share</b> ⬆️ → <b>Add to Home Screen</b>.', 'In Safari: tap <b>Share</b> ⬆️ → <b>Add to Home Screen</b>.')
+      : L('Sa menu ng browser (⋮), piliin ang <b>Install app</b> o <b>Add to Home screen</b>. Kailangang naka-HTTPS ang laro (hal. GitHub Pages).', 'In the browser menu (⋮), choose <b>Install app</b> or <b>Add to Home screen</b>. The game must be on HTTPS (e.g. GitHub Pages).')}</p>`);
   }
 
   function howTo() {
@@ -1348,8 +1390,9 @@
   }
 
   /* ---------------- OFFLINE (installable app) ---------------- */
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
   try {
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (!IS_APP && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
   } catch (e) { /* ignore */ }
 
   /* ---------------- BOOT ---------------- */

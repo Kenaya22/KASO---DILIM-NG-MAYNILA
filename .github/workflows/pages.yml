@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 tools/art_manifest.py
           mkdir -p _site
-          cp -r index.html manifest.json sw.js css js assets _site/
+          cp -r index.html download.html manifest.json sw.js css js assets _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

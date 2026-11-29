@@ -1,0 +1,7 @@
+{
+  "appId": "com.kastudios.kaso",
+  "appName": "Kaso: Dilim ng Maynila",
+  "webDir": "www",
+  "backgroundColor": "#0e0c14",
+  "android": { "backgroundColor": "#0e0c14" }
+}

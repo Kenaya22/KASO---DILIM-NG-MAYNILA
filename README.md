@@ -96,6 +96,28 @@ Kung kulang pa ang isang larawan, ang dating guhit ang lalabas, kaya puwedeng ga
 
 Bakit hiwalay ang background at ang mga clue: hindi kayang gumawa ng AI ng dalawang larawang eksaktong pareho maliban sa ilang bagay. Kaya isang malinis na background ang ginagamit, at ang laro mismo ang naglalagay ng "before" at "after" na clue sprites sa ibabaw.
 
+## I-download (Android, Windows, Mac, Linux)
+
+Puwedeng i-download at i-install ang laro, hindi lang laruin sa browser:
+
+| Device | File |
+|---|---|
+| Android | `kaso-dilim-ng-maynila.apk` |
+| Windows | `kaso-dilim-ng-maynila-setup.exe` (installer) o `kaso-dilim-ng-maynila-portable.exe` |
+| Mac | `kaso-dilim-ng-maynila.dmg` |
+| Linux | `kaso-dilim-ng-maynila.AppImage` |
+| Kahit anong browser, offline | `kaso-dilim-ng-maynila.html` |
+| itch.io | `kaso-dilim-ng-maynila-web.zip` |
+
+**Paano gumawa ng bagong release:** sa GitHub → **Actions** → **Release (downloads)** → **Run workflow** (puwedeng lagyan ng version, hal. `1.0.1`). O mag-push ng tag: `git tag v1.0.1 && git push origin v1.0.1`.
+Gagawin ng `.github/workflows/release.yml` ang lahat ng file at ilalagay sa **GitHub Releases** (mga 10–15 minuto).
+
+- Sa laro: **⬇ I-DOWNLOAD** sa title screen at sa Settings. Nakatago ito kapag nasa loob na ng app.
+- Download page: `download.html` (sa GitHub Pages: `https://kenaya22.github.io/KASO---DILIM-NG-MAYNILA/download.html`). Kusa nitong pinipili ang tamang file para sa device.
+- Ang mga link ay nasa `js/config.js` (`DOWNLOADS`). Lagyan ng link ang `itch` kapag may itch.io page na.
+- Android: Capacitor (`packaging/android/`). Desktop: Electron (`packaging/desktop/`). Puwedeng i-build nang lokal: `bash packaging/android/build.sh 1.0.1` (kailangan ng Java 17 + Android SDK) o `bash packaging/desktop/build.sh 1.0.1`.
+- Ang APK ay debug-signed kung walang keystore (nai-install pa rin). Para sa signed release / Google Play, idagdag ang mga secret na `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` at `ANDROID_KEY_ALIAS` sa Settings → Secrets and variables → Actions.
+
 ## Paglabas (Release)
 
 **GitHub Pages (awtomatiko):** isang beses lang — sa GitHub, Settings → Pages → Source: **GitHub Actions**. Pagkatapos, bawat push sa `main` ay awtomatikong magde-deploy (`.github/workflows/pages.yml`). Puwede ring patakbuhin nang mano-mano sa tab na Actions.
